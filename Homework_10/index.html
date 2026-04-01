@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Sheela Portrait</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+  </head>
+  <body>
+    <script>
+
+      // left ear
+      var leftEarX = 130;
+      var leftEarSpd = 0.5;
+
+      // right ear
+      var rightEarX = 370;
+      var rightEarSpd = 0.6;
+
+      // nose going up and down
+      var noseY = 288;
+      var noseSpd = 0.4;
+
+      // snout going up and down
+      var snoutY = 305;
+      var snoutSpd = 0.5;
+
+      // my name moving
+      var nameX = 250;
+      var nameSpd = 0.15;
+
+      // title size for growing and shrinking
+      var tSize = 52;
+      var tSpd = 2;
+      var isGrowing = true;
+
+      function setup() {
+        createCanvas(500, 500);
+      }
+
+      function draw() {
+        background(135, 190, 235);
+
+        // move left ear back and forth
+        leftEarX = leftEarX + leftEarSpd;
+        if (leftEarX > 140 || leftEarX < 120) {
+          leftEarSpd = leftEarSpd * -1;
+        }
+
+        // move right ear back and forth
+        rightEarX = rightEarX + rightEarSpd;
+        if (rightEarX > 380 || rightEarX < 360) {
+          rightEarSpd = rightEarSpd * -1;
+        }
+
+        // move nose up and down a little
+        noseY = noseY + noseSpd;
+        if (noseY > 290 || noseY < 286) {
+          noseSpd = noseSpd * -1;
+        }
+
+        // move snout up and down a little
+        snoutY = snoutY + snoutSpd;
+        if (snoutY > 307 || snoutY < 303) {
+          snoutSpd = snoutSpd * -1;
+        }
+
+        // move my name side to side
+        nameX = nameX + nameSpd;
+        if (nameX > 270 || nameX < 230) {
+          nameSpd = nameSpd * -1;
+        }
+
+        // make title grow and shrink
+        if (isGrowing == true) {
+          tSize = tSize + tSpd;
+          if (tSize >= 62) {
+            isGrowing = false;
+          }
+        } else {
+          tSize = tSize - tSpd;
+          if (tSize <= 42) {
+            isGrowing = true;
+          }
+        }
+
+        // draw the ears first so head covers the top of them
+        fill(15, 10, 8);
+        ellipse(leftEarX, 290, 90, 160);
+        ellipse(rightEarX, 290, 90, 160);
+
+        // draw the head
+        fill(20, 15, 10);
+        circle(250, 270, 210);
+
+        // draw the snout
+        fill(40, 30, 25);
+        ellipse(250, snoutY, 110, 80);
+
+        // draw the nose
+        fill(10, 10, 10);
+        ellipse(250, noseY, 55, 35);
+
+        // little shine on the nose
+        strokeWeight(6);
+        stroke(255);
+        point(262, noseY - 6);
+        point(266, noseY - 2);
+        point(259, noseY - 8);
+        noStroke();
+
+        // draw the eyes
+        fill(180, 90, 10);
+        circle(208, 252, 42);
+        circle(292, 252, 42);
+
+        fill(220, 130, 20);
+        circle(208, 252, 30);
+        circle(292, 252, 30);
+
+        fill(15, 10, 5);
+        circle(208, 252, 16);
+        circle(292, 252, 16);
+
+        // shine on eyes
+        strokeWeight(5);
+        stroke(255);
+        point(215, 246);
+        point(299, 246);
+        noStroke();
+
+        // mouth
+        stroke(0);
+        strokeWeight(2.5);
+        line(235, 318, 250, 330);
+        line(250, 330, 265, 318);
+        noStroke();
+
+        // title
+        fill(220, 130, 20);
+        textSize(tSize);
+        textAlign(CENTER);
+        textStyle(BOLD);
+        text("Sheela", 250, 55);
+
+        // my name
+        fill(30);
+        textSize(16);
+        textStyle(NORMAL);
+        textAlign(CENTER);
+        text("Marco Larios", nameX, 490);
+
+      }
+
+    </script>
+  </body>
+</html>
